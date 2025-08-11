@@ -1,0 +1,23 @@
+<form id="reserveForm">
+  <input type="text" id="name" placeholder="نام" required>
+  <input type="text" id="phone" placeholder="شماره تماس" required>
+  <button type="submit">ارسال</button>
+</form>
+
+<script>
+  const BOT_TOKEN = "توکن_ربات_اینجا";
+  const CHAT_ID = "چت_آیدی_اینجا";
+
+  document.getElementById("reserveForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+
+    let text = `رزرو جدید:\nنام: ${name}\nتلفن: ${phone}`;
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`)
+      .then(res => alert("اطلاعات ارسال شد!"))
+      .catch(err => alert("خطا در ارسال اطلاعات"));
+  });
+</script>
